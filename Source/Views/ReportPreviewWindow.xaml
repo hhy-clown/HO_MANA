@@ -1,0 +1,40 @@
+﻿<Window x:Class="WpfApp5.Views.ReportPreviewWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Предварительный просмотр отчёта"
+        Height="750"
+        Width="950"
+        WindowStartupLocation="CenterOwner"
+        Background="#171923">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0" Margin="0,0,0,15">
+            <TextBlock Text="Предварительный просмотр отчёта"
+                       Foreground="White"
+                       FontSize="21"
+                       FontWeight="Bold"
+                       VerticalAlignment="Center"/>
+
+            <Button Content="Сохранить в PDF"
+                    DockPanel.Dock="Right"
+                    Width="150"
+                    Height="38"
+                    Click="SavePdf_Click"/>
+        </DockPanel>
+
+        <Border Grid.Row="1"
+                Background="White"
+                CornerRadius="5"
+                Padding="15">
+
+            <FlowDocumentScrollViewer x:Name="ReportViewer"
+                                      VerticalScrollBarVisibility="Auto"
+                                      IsToolBarVisible="True"/>
+        </Border>
+    </Grid>
+</Window>

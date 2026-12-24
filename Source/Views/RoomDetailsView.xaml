@@ -1,0 +1,180 @@
+﻿<UserControl x:Class="WpfApp5.Views.RoomDetailsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="30">
+
+            <Button Content="← Назад к номерам"
+                    Width="180"
+                    Height="38"
+                    HorizontalAlignment="Left"
+                    Background="#303342"
+                    Foreground="White"
+                    BorderThickness="0"
+                    Click="BackButton_Click"/>
+
+            <TextBlock x:Name="RoomTitle"
+                       FontSize="28"
+                       FontWeight="Bold"
+                       Foreground="White"
+                       Margin="0,25,0,10"/>
+
+            <Border Height="230"
+                    Background="#303342"
+                    CornerRadius="12">
+                <TextBlock Text="HOTEL"
+                           Foreground="#9297A5"
+                           FontSize="35"
+                           FontWeight="Bold"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"/>
+            </Border>
+
+            <TextBlock x:Name="RoomDescription"
+                       Foreground="#B8BBC8"
+                       FontSize="14"
+                       TextWrapping="Wrap"
+                       Margin="0,20,0,20"/>
+
+            <Border Background="#20242E"
+                    CornerRadius="12"
+                    Padding="20"
+                    Margin="0,0,0,20">
+
+                <StackPanel>
+                    <TextBlock Text="Характеристики номера"
+                               Foreground="White"
+                               FontSize="19"
+                               FontWeight="Bold"/>
+
+                    <TextBlock x:Name="RoomCapacity"
+                               Foreground="#9297A5"
+                               Margin="0,15,0,5"/>
+
+                    <TextBlock x:Name="RoomPrice"
+                               Foreground="#55D69E"
+                               FontSize="20"
+                               FontWeight="Bold"/>
+                </StackPanel>
+
+            </Border>
+
+            <Border Background="#20242E"
+                    CornerRadius="12"
+                    Padding="20"
+                    Margin="0,0,0,20">
+
+                <StackPanel>
+                    <TextBlock Text="Бронирование"
+                               Foreground="White"
+                               FontSize="20"
+                               FontWeight="Bold"
+                               Margin="0,0,0,20"/>
+
+                    <TextBlock Text="Дата заезда"
+                               Foreground="#9297A5"/>
+
+                    <DatePicker x:Name="CheckInPicker"
+                                Margin="0,5,0,15"/>
+
+                    <TextBlock Text="Дата выезда"
+                               Foreground="#9297A5"/>
+
+                    <DatePicker x:Name="CheckOutPicker"
+                                Margin="0,5,0,15"/>
+
+                    <Button Content="Проверить занятость"
+                            Height="40"
+                            Background="#7C6AFF"
+                            Foreground="White"
+                            BorderThickness="0"
+                            Click="CheckAvailability_Click"/>
+
+                    <TextBlock x:Name="AvailabilityText"
+                               Foreground="White"
+                               TextWrapping="Wrap"
+                               Margin="0,15,0,15"/>
+
+                    <TextBlock Text="ФИО гостя"
+                               Foreground="#9297A5"/>
+
+                    <TextBox x:Name="GuestNameBox"
+                             Height="38"
+                             Padding="8"
+                             Margin="0,5,0,15"/>
+
+                    <TextBlock Text="Телефон"
+                               Foreground="#9297A5"/>
+
+                    <TextBox x:Name="GuestPhoneBox"
+                             Height="38"
+                             Padding="8"
+                             Margin="0,5,0,20"/>
+
+                    <Button Content="Забронировать"
+                            Height="45"
+                            Background="#279B72"
+                            Foreground="White"
+                            FontWeight="Bold"
+                            BorderThickness="0"
+                            Click="BookRoom_Click"/>
+                </StackPanel>
+
+            </Border>
+
+            <Border Background="#20242E"
+                    CornerRadius="12"
+                    Padding="20">
+
+                <StackPanel>
+                    <TextBlock Text="Занятость номера"
+                               Foreground="White"
+                               FontSize="19"
+                               FontWeight="Bold"
+                               Margin="0,0,0,15"/>
+
+                    <DataGrid x:Name="BookingsGrid"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              CanUserAddRows="False"
+                              Height="200"
+                              Foreground="White"
+                              RowBackground="#20242E"
+                              HeadersVisibility="Column"
+                              GridLinesVisibility="Horizontal"
+                              HorizontalGridLinesBrush="#393E4C"
+                              AlternatingRowBackground="#292E39"
+                              Background="#20242E"
+                              BorderThickness="0">
+
+
+                        <DataGrid.Columns>
+
+                            <DataGridTextColumn Header="Гость"
+                                                Binding="{Binding GuestName}"
+                                                Width="*"/>
+
+                            <DataGridTextColumn Header="Заезд"
+                                                Binding="{Binding CheckIn, StringFormat={}{0:dd.MM.yyyy}}"
+                                                Width="110"/>
+
+                            <DataGridTextColumn Header="Выезд"
+                                                Binding="{Binding CheckOut, StringFormat={}{0:dd.MM.yyyy}}"
+                                                Width="110"/>
+
+                            <DataGridTextColumn Header="Статус"
+                                                Binding="{Binding Status}"
+                                                Width="110"/>
+
+                        </DataGrid.Columns>
+
+                    </DataGrid>
+                </StackPanel>
+
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>
